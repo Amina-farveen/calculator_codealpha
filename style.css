@@ -1,0 +1,109 @@
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== BODY ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== CALCULATOR ===== */
+.calculator {
+  background: #000;
+  border-radius: 40px;
+  padding: 28px 20px 20px;
+  width: 300px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* ===== DISPLAY ===== */
+.display {
+  text-align: right;
+  padding: 10px 12px 16px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.display .expression {
+  color: #555;
+  font-size: 14px;
+  min-height: 20px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display .result {
+  color: #fff;
+  font-size: 64px;
+  font-weight: 300;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size 0.15s;
+}
+
+/* ===== BUTTON GRID ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ===== BASE BUTTON ===== */
+.btn {
+  border: none;
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.1s, transform 0.1s;
+  font-family: inherit;
+  outline: none;
+}
+
+.btn:hover  { filter: brightness(1.25); }
+.btn:active { filter: brightness(0.7); transform: scale(0.94); }
+
+/* ===== BUTTON VARIANTS ===== */
+.btn-util     { background: #a5a5a5; color: #000; }
+.btn-operator { background: #ff9f0a; color: #fff; }
+.btn-number   { background: #333333; color: #fff; }
+.btn-equals   { background: #ff9f0a; color: #fff; }
+
+/* ===== ZERO BUTTON (wide) ===== */
+.btn-zero {
+  grid-column: span 2;
+  border-radius: 32px;
+  width: 100%;
+  justify-content: flex-start;
+  padding-left: 24px;
+  background: #333333;
+  color: #fff;
+  height: 62px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* ===== FOOTER ===== */
+.calc-footer {
+  text-align: center;
+  margin-top: 16px;
+  color: #2a2a2a;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
